@@ -1,72 +1,64 @@
-﻿@page
+@page
 @model LoginModel
 
 @{
-    ViewData["Title"] = "Log in";
+    ViewData["Title"] = "تسجيل الدخول";
 }
 
-<h1>@ViewData["Title"]</h1>
-<div class="row">
-    <div class="col-md-4">
-        <section>
+<section class="auth-wrap container">
+    <div class="auth-card">
+        <div class="auth-visual" style="background-image:url('/img/4162f3ba-5a71-4ebe-9f5a-db042e1ffc79_Project-in-construction-min.webp');">
+            <div class="auth-visual-content">
+                <span class="auth-visual-eyebrow"><i class="fa-solid fa-shield-halved"></i> دخول آمن</span>
+                <h2>أهلاً بيك تاني في المهندسين</h2>
+                <p>سجّل دخولك وتابع طلباتك، أو ادخل على لوحة التحكم لو أنت أدمن.</p>
+                <div class="auth-visual-stats">
+                    <div><strong>+12</strong><span>مادة بناء</span></div>
+                    <div><strong>24/7</strong><span>استلام الطلبات</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-form-panel">
             <form id="account" method="post">
-                <h2>Use a local account to log in.</h2>
-                <hr />
-                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                <a class="auth-logo" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-trowel-bricks"></i> المهندسين
+                </a>
+                <h1 class="auth-title">تسجيل الدخول</h1>
+                <p class="auth-subtitle">اكتب بياناتك للدخول على حسابك.</p>
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger validation-summary" role="alert"></div>
+
                 <div class="form-floating mb-3">
                     <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
-                    <label asp-for="Input.Email" class="form-label">Email</label>
-                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                    <label asp-for="Input.Email" class="form-label"></label>
+                    <span asp-validation-for="Input.Email" class="text-danger small"></span>
                 </div>
                 <div class="form-floating mb-3">
                     <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="password" />
-                    <label asp-for="Input.Password" class="form-label">Password</label>
-                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                    <label asp-for="Input.Password" class="form-label"></label>
+                    <span asp-validation-for="Input.Password" class="text-danger small"></span>
                 </div>
-                <div class="checkbox mb-3">
-                    <label asp-for="Input.RememberMe" class="form-label">
-                        <input class="form-check-input" asp-for="Input.RememberMe" />
-                        @Html.DisplayNameFor(m => m.Input.RememberMe)
-                    </label>
-                </div>
-                <div>
-                    <button id="login-submit" type="submit" class="w-100 btn btn-lg btn-primary">Log in</button>
-                </div>
-                <div>
-                    <p>
-                        <a id="forgot-password" asp-page="./ForgotPassword">Forgot your password?</a>
-                    </p>
 
+                <div class="auth-remember">
+                    <div class="form-check">
+                        <input class="form-check-input" asp-for="Input.RememberMe" />
+                        <label class="form-check-label" asp-for="Input.RememberMe"></label>
+                    </div>
+                    <a id="forgot-password" asp-page="./ForgotPassword" class="small">نسيت كلمة المرور؟</a>
                 </div>
+
+                <button id="login-submit" type="submit" class="w-100 btn btn-brand btn-lg">
+                    <i class="fa-solid fa-right-to-bracket me-2"></i>تسجيل الدخول
+                </button>
             </form>
-        </section>
+
+            <p class="auth-switch">
+                لسه معندكش حساب؟ <a asp-page="./Register">إنشاء حساب جديد</a>
+            </p>
+        </div>
     </div>
-    <div class="col-md-6 col-md-offset-2">
-        <section>
-            <h3>Use another service to log in.</h3>
-            <hr />
-            @{
-                if ((Model.ExternalLogins?.Count ?? 0) == 0)
-                {
-                   
-                }
-                else
-                {
-                    <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
-                        <div>
-                            <p>
-                                @foreach (var provider in Model.ExternalLogins!)
-                                {
-                                    <button type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
-                                }
-                            </p>
-                        </div>
-                    </form>
-                }
-            }
-        </section>
-    </div>
-</div>
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
