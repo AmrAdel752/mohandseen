@@ -1,0 +1,321 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+
+
+    <section>
+        <div class="img-head w-100">
+            <img src="../img/sean-wang-0wMkml3PwUE-unsplash.jpg" alt="cairo">
+            <div class="overlay d-flex flex-column justify-content-center text-center">
+                <h1>أكبر سوق بناء فى مصر</h1>
+                <p>تقدر تعرف عروض الأسعار لمواد البناء وتطلبها بأسرع طريقة</p>                
+            </div>
+        </div>
+    </section>
+
+    <section id="newOrder" class="container mt-5">
+        <h3 class="text-dark mb-4">المنتجات الأكثر طلبا</h3>
+        <div class="d-flex justify-content-around row g-3">
+            <div class="card col-3 d-flex flex-column" style="width: 18rem;">
+                <div class="w-100 p-3 h-50">
+                    <a asp-controller="Home" asp-action="Steel">
+                        <img src="../img/1.webp" class="card-img-top w-100" alt="...">
+                    </a>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-end h-50">
+                    <h5 class="card-title">حديد تسليح</h5>
+                    <span class="line-hr mb-3"></span>
+                    <div class="d-flex mb-3">
+                        <span class="types">عز</span>
+                        <span class="types">المصريين</span>
+                        <span class="types">العتال</span>
+                    </div>
+                <a asp-controller="PurchaesRequests" asp-action="Create" class="btn btn-card">طلب شراء</a>
+                </div>
+            </div>
+            <div class="card col-3 d-flex flex-column" style="width: 18rem;">
+                <div class="w-100 p-3 h-50">
+                <a asp-controller="Home" asp-action="Bluk_Cement">
+                        <img src="../img/2.webp" class="card-img-top w-100" alt="...">
+                    </a>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-end h-50">
+                    <h5 class="card-title">أسمنت سايب</h5>
+                    <span class="line-hr mb-3"></span>
+                    <div class="d-flex mb-3">
+                        <span class="types">أسمنت السويس</span>
+                        <span class="types">بنى سويف</span>
+                        <span class="types">السويدى</span>
+                    </div>
+                <a asp-controller="PurchaesRequests" asp-action="Create" class="btn btn-card">طلب شراء</a>
+                </div>
+            </div>
+            <div class="card col-3 d-flex flex-column" style="width: 18rem;">
+                <div class="w-100 p-3 h-50 text-center">
+                <a asp-controller="Home" asp-action="Bluk_Cement">
+                        <img src="../img/3.webp" class="card-img-top w-75" alt="...">
+                    </a>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-end h-50">
+                    <h5 class="card-title">أسمنت معبأ</h5>
+                    <span class="line-hr mb-3"></span>
+                    <div class="d-flex mb-3">
+                        <span class="types">أسمنت السويس</span>
+                        <span class="types">شكاير أسمنت</span>
+                        <span class="types">شيكارة</span>
+                    </div>
+                <a asp-controller="PurchaesRequests" asp-action="Create" class="btn btn-card">طلب شراء</a>
+                </div>
+            </div>
+
+            <div class="card col-3 d-flex flex-column" style="width: 18rem;">
+                <div class="w-100 p-3 h-50 ">
+                <a asp-controller="Home" asp-action="Ready_Mixed_Concrete">
+                    <img src="../img/4.webp" class="card-img-top w-100" alt="...">
+                </a>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-end h-50">
+                    <h5 class="card-title">خرسانة جاهزة</h5>
+                    <span class="line-hr mb-3"></span>
+                    <div class="d-flex mb-3">
+                        <span class="types">قواعد</span>
+                        <span class="types">أعمدة</span>
+                        <span class="types">بلاطات</span>
+                    </div>
+                <a asp-controller="PurchaesRequests" asp-action="Create" class="btn btn-card">طلب شراء</a>
+                </div>
+            </div>
+            <div class="card col-3 d-flex flex-column" style="width: 18rem;">
+                <div class="w-100 p-3 h-50">
+                <a asp-controller="Home" asp-action="Red_Block">
+                    <img src="../img/5.webp" class="card-img-top w-100" alt="...">
+                    </a>
+                </div>
+
+                <div class="card-body d-flex flex-column justify-content-end h-50">
+                    <h5 class="card-title">طوب أحمر طفلى مفرغ</h5>
+                    <span class="line-hr mb-3"></span>
+                    <div class="d-flex mb-3">
+                        <span class="types">طوب أحمر مفرغ</span>
+                        <span class="types">طوبة مقاس عادي</span>
+                        <span class="types">طوبة مقاس دوبل</span>
+                    </div>
+                <a asp-controller="PurchaesRequests" asp-action="Create" class="btn btn-card">طلب شراء</a>
+                </div>
+            </div>
+            <div class="card col-3 d-flex flex-column" style="width: 18rem;">
+                <div class="w-100 p-3 h-50">
+                <a asp-controller="Home" asp-action="Solid_Cement_Block">
+                    <img src="../img/6.webp" class="card-img-top w-100" alt="...">
+                    </a>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-end h-50">
+                    <h5 class="card-title">طوب أسمنتي مصمت</h5>
+                    <span class="line-hr mb-3"></span>
+                    <div class="d-flex mb-3">
+                        <span class="types">نص آلي</span>
+                        <span class="types">آلي</span>
+                        <span class="types">أسمنتي مصمت</span>
+                </div>
+                <a asp-controller="PurchaesRequests" asp-action="Create" class="btn btn-card">طلب شراء</a>
+                </div>
+            </div>
+            <div class="card col-3 d-flex flex-column" style="width: 18rem;">
+                <div class="w-100 p-3 h-50 text-center">
+                <a asp-controller="Home" asp-action="Cement_Block">
+                    <img src="../img/7.webp" class="card-img-top w-100" alt="...">
+                    </a>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-end h-50">
+                    <h5 class="card-title">بلوك أسمنتي مفرغ</h5>
+                    <span class="line-hr mb-3"></span>
+                    <div class="d-flex mb-3">
+                        <span class="types">نص آلي</span>
+                        <span class="types">آلي</span>
+                        <span class="types">أسمنتي مفرغ</span>
+                    </div>
+                <a asp-controller="PurchaesRequests" asp-action="Create" class="btn btn-card">طلب شراء</a>
+                </div>
+            </div>
+            <div class="card col-3 d-flex flex-column" style="width: 18rem;">
+                <div class="w-100 p-3 h-50 text-center">
+                <a asp-controller="Home" asp-action="EnterLock">
+                    <img src="../img/8.webp" class="card-img-top w-75" alt="...">
+                    </a>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-end h-50">
+                    <h5 class="card-title">بلاط موزايكو</h5>
+                    <span class="line-hr mb-3"></span>
+                    <div class="d-flex mb-3">
+                        <span class="types">بلاط حصوة</span>
+                        <span class="types">بلاط أسمنتي</span>
+                        <span class="types">بلاط موزايكو</span>
+                    </div>
+                <a asp-controller="PurchaesRequests" asp-action="Create" class="btn btn-card">طلب شراء</a>
+                </div>
+            </div>
+            <div class="card col-3 d-flex flex-column" style="width: 18rem;">
+                <div class="w-100 p-3 h-50">
+                <a asp-controller="Home" asp-action="EnterLock">
+                    <img src="../img/9.webp" class="card-img-top w-100" alt="...">
+                    </a>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-end h-50">
+                    <h5 class="card-title">بلاط انترلوك</h5>
+                    <span class="line-hr mb-3"></span>
+                    <div class="d-flex mb-3">
+                        <span class="types">بلاط انترلوك</span>
+                        <span class="types">بلاط رصيف</span>
+                        <span class="types">بلاط خرساني متداخل</span>
+                    </div>
+                <a asp-controller="PurchaesRequests" asp-action="Create" class="btn btn-card">طلب شراء</a>
+                </div>
+            </div>
+            <div class="card col-3 d-flex flex-column" style="width: 18rem;">
+                <div class="w-100 p-3 h-50">
+                <a asp-controller="Home" asp-action="Steel">
+                    <img src="../img/10.webp" class="card-img-top w-100" alt="...">
+                    </a>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-end h-50">
+                    <h5 class="card-title">ألياف حديدية للخرسانة</h5>
+                    <span class="line-hr mb-3"></span>
+                    <div class="d-flex mb-3">
+                        <span class="types">إضافات خرسانية</span>
+                        <span class="types">استيل فايبر</span>
+                    </div>
+                  <a asp-controller="PurchaesRequests" asp-action="Create" class="btn btn-card">طلب شراء</a>
+                </div>
+            </div>
+            <div class="card col-3 d-flex flex-column" style="width: 18rem;">
+                <div class="w-100 p-3 h-50 text-center">
+                <a asp-controller="Home" asp-action="Sand">
+                    <img src="../img/11.webp" class="card-img-top w-100" alt="...">
+                    </a>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-end h-50">
+                    <h5 class="card-title">رمل</h5>
+                    <span class="line-hr mb-3"></span>
+                    <div class="d-flex mb-3">
+                        <span class="types">رمل خشن</span>
+                        <span class="types">رمل حرش</span>
+                    </div>
+                <a asp-controller="PurchaesRequests" asp-action="Create" class="btn btn-card">طلب شراء</a>
+                </div>
+            </div>
+            <div class="card col-3 d-flex flex-column" style="width: 18rem;">
+                <div class="w-100 p-3 h-50 text-center">
+                <a asp-controller="Home" asp-action="Eleccric">
+                    <img src="../img/12.webp" class="card-img-top w-75" alt="...">
+                    </a>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-end h-50">
+                    <h5 class="card-title">مواد كهربائية</h5>
+                    <span class="line-hr mb-3"></span>
+                    <div class="d-flex mb-3">
+                        <span class="types">لوحات توزيع الكهرباء</span>
+                        <span class="types">إضاءة</span>
+                        <span class="types">طاقة شمسية</span>
+                    </div>
+                <a asp-controller="PurchaesRequests" asp-action="Create" class="btn btn-card">طلب شراء</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="bg-light my-5 py-5">
+        <div class="container py-5" id="99">
+            <h3 class="text-dark mb-5">كيف تعمل منصة الموقع؟</h3>
+            <div class="d-flex row g-3 justify-content-around">
+                <div class="d-flex flex-column col-3 text-center">
+                    <i class="fa-solid fa-check green-color fs-1 mb-3"></i>
+                    <p class="green-color fs-4">اختار مواد البناءالمطلوبة</p>
+                    <div>
+                        <img src="../img/mob 1.webp" class="w-100" alt="">
+                    </div>
+                </div>
+                <div class="d-flex flex-column col-3 text-center">
+                    <i class="fa-solid fa-gem green-color fs-1 mb-3"></i>
+                    <p class="green-color fs-4">املأ البيانات واطلب عرض سعر</p>
+                    <img src="../img/mob 2.webp" class="w-100" alt="">
+                </div>
+                @*<div class="d-flex flex-column col-3 text-center">
+                    <i class="fa-solid fa-paper-plane green-color fs-1 mb-3"></i>
+                    <p class="green-color fs-4">اختار أحسن عرض ونفذ الطلبية</p>
+                    <img src="../img/mob 3.webp" class="w-100" alt="">
+                </div>*@
+            </div>
+        </div>
+    </section>
+@*
+<section class="my-5 text-center" h-50 style="background-color:red">
+
+    <div class="d-flex row justify-content-center  ">
+        <h2 class="text-dark fs-1">نبني من الحاضر <span class="green-color fw-bolder">للمستقبل</span></h2>
+        <p class="green-color fs-3">تحسين مستقبل الناس من خلال البناء</p>
+    </div>
+</section>
+*@
+<!-- Start Our Services -->
+<div id="ser" class="Services">
+    <div class="container">
+        <h2 class="spechial-heading">خدماتنا</h2>
+        <!-- <div class="calc1"> -->
+        <div class="item">
+            <i class="fa-solid fa-laptop fa-4x fa-fw"></i>
+            <div class="info">
+                <h3>Responsive</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam. </p>
+            </div>
+        </div>
+        <div class="item">
+            <i class="fa-solid fa-clone fa-4x fa-fw"></i>
+            <div class="info">
+                <h3>Cloud Services</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam. </p>
+            </div>
+        </div>
+        <div class="item">
+            <i class="fa-solid fa-lightbulb fa-4x fa-fw"></i>
+            <div class="info">
+                <h3>Freash Ideas</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam. </p>
+            </div>
+        </div>
+
+        <!-- <div class="calc2"> -->
+        <div class="item">
+            <i class="fa-solid fa-envelope fa-4x fa-fw"></i>
+            <div class="info">
+                <h3>Attachment</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam. </p>
+            </div>
+        </div>
+        <div class="item">
+            <i class="fa-solid fa-star  fa-4x fa-fw"></i>
+            <div class="info">
+                <h3>Support Vedio</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam. </p>
+            </div>
+        </div>
+        <div class="item">
+            <i class="fa-solid fa-heart fa-4x fa-fw"></i>
+            <div class="info">
+                <h3>Lovely Design</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam. </p>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+</div>
+<!-- End Our Services -->
+
+  
+
+
+    <script src="../JS/bootstrap.bundle.min.js"></script>
+    <script src="../JS/all.min.js"></script>
+        

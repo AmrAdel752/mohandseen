@@ -1,0 +1,42 @@
+@model IEnumerable<Mohandsen.ViewModels.QuoteRequests.QuoteRequestSummaryViewModel>
+
+@{
+    ViewData["Title"] = "Requests";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Requests</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Number</th>
+            <th>Customer</th>
+            <th>Material</th>
+            <th>Contact</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.RequestNumber</td>
+            <td>@item.CustomerName</td>
+            <td>@item.MaterialSummary</td>
+            <td>
+                <div>@item.Email</div>
+                <div>@item.ContactPhone</div>
+            </td>
+            <td>@item.RequestDate.ToString("yyyy-MM-dd")</td>
+            <td>@item.Status</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

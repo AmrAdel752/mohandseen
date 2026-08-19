@@ -1,0 +1,302 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+.badgee{
+    color: #645525
+}
+.Block .w-100 {
+    width: 60% !important;
+}
+.navbar-light .navbar-nav .nav-link {
+    color: #198754;
+    padding-right: 1.5rem;
+    padding-left: 1.5rem;
+}
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+* {
+    margin: 0;
+    padding: 0;
+    font-family: "Rubik", sans-serif;
+    transition: all ease-in-out .2s;
+}
+
+.green-color {
+    color: #198754;
+}
+
+.navbar-light .navbar-brand {
+    color: #198754;
+}
+
+.navbar-light .navbar-nav .nav-link {
+    color: #198754;
+    padding-right: 1.5rem;
+    padding-left: 1.5rem;
+}
+
+    .navbar-light .navbar-nav .nav-link:hover {
+        font-weight: 700;
+        color: #198754;
+    }
+
+.img-head {
+    position: relative;
+}
+
+    .img-head img {
+        width: 100%;
+        height: 100%;
+    }
+
+.overlay {
+    position: absolute;
+    background-color: rgba(25, 135, 84, 0.7);
+    inset: 0;
+}
+
+    .overlay h1 {
+        color: white;
+        font-size: 3rem;
+    }
+
+    .overlay p {
+        color: white;
+        font-size: 1.2rem;
+    }
+
+    .overlay .btn-head-1 {
+        color: whitesmoke;
+        font-weight: bold;
+        background-color: #333;
+    }
+
+    .overlay .btn-head-2 {
+        color: #333;
+        font-weight: bold;
+        background-color: whitesmoke;
+    }
+
+.line-hr {
+    padding: 1.5px;
+    background-color: #198754;
+    width: 75%;
+}
+
+.types {
+    background-color: #333;
+    color: white;
+    padding: 5px;
+    border-radius: 30px;
+    font-size: .8rem;
+    margin-left: 4px;
+    text-align: center;
+}
+
+.btn-card {
+    background-color: #198754;
+    color: white;
+}
+
+.card:hover {
+    box-shadow: 0 0 10px #198754;
+    cursor: pointer;
+}
+
+.link-footer {
+    font-size: 1.3rem;
+    text-decoration: none;
+    color: #198754;
+}
+
+    .link-footer:hover {
+        color: whitesmoke;
+    }
+
+.contant {
+    color: #198754;
+}
+footer{
+    height:5px;
+    padding-top:0
+}
+.sec-footer{
+    line-height:1.5
+}
+.footer-link {
+    text-decoration: none;
+    color: #198754;
+}
+
+    .footer-link:hover {
+        color: whitesmoke;
+        font-weight: 600;
+    }
+
+.btn-1 {
+    background-color: #333;
+    color: whitesmoke;
+}
+
+.btn-2 {
+    background-color: #198754;
+    color: whitesmoke;
+}
+
+.btn-1:hover {
+    border: #333 solid 2px;
+    color: #333;
+    background-color: transparent;
+    font-weight: bold;
+    box-shadow: 0 0 7px #333;
+}
+
+.btn-2:hover {
+    border: #198754 solid 2px;
+    color: #198754;
+    background-color: transparent;
+    font-weight: bold;
+    box-shadow: 0 0 7px #198754;
+}
+.img-head {
+    padding-top:0;
+    margin-top: 0 
+}
+
+/** Start Our Services **/
+.Services {
+    height: 250px;
+    padding: 80px 20px;
+}
+
+    .Services h2 {
+        margin: 0 0 50px;
+        font-weight: normal;
+        color: #198754;
+    }
+
+    .Services .item {
+        width: 30%;
+        float: left;
+        text-align: center;
+        margin-bottom: 20px;
+        color: #198754;
+    }
+
+        .Services .item i {
+            color: #198754;
+            float: left;
+            width: 17%;
+            margin-right: 8%;
+            margin-top: 10px;
+        }
+
+        .Services .item .info {
+            float: left;
+            width: 70%;
+        }
+
+            .Services .item .info h3 {
+                font-weight: normal;
+                color: #198754;
+                margin-bottom: 10px;
+            }
+
+            .Services .item .info p {
+                color: #888;
+                margin-top: 0;
+            }
+/** End Our Services **/
+
+# Portfolio Details
+--------------------------------------------------------------*/
+.portfolio-details {
+    padding-top: 40px;
+}
+
+.portfolio-details .portfolio-details-slider img {
+    width: 100%;
+}
+
+.portfolio-details .portfolio-details-slider .swiper-pagination {
+    margin-top: 20px;
+    position: relative;
+}
+
+    .portfolio-details
+    .portfolio-details-slider
+    .swiper-pagination
+    .swiper-pagination-bullet {
+        width: 12px;
+        height: 12px;
+        background-color: #fff;
+        opacity: 1;
+        border: 1px solid #1bac91;
+    }
+
+    .portfolio-details
+    .portfolio-details-slider
+    .swiper-pagination
+    .swiper-pagination-bullet-active {
+        background-color: #1bac91;
+    }
+
+.portfolio-details .portfolio-info {
+    padding: 30px;
+    box-shadow: 0px 0 30px rgba(33, 65, 60, 0.08);
+}
+
+    .portfolio-details .portfolio-info h3 {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .portfolio-details .portfolio-info ul {
+        list-style: none;
+        padding: 0;
+        font-size: 15px;
+    }
+
+        .portfolio-details .portfolio-info ul li + li {
+            margin-top: 10px;
+        }
+
+.portfolio-details .portfolio-description {
+    padding-top: 30px;
+}
+
+    .portfolio-details .portfolio-description h2 {
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .portfolio-details .portfolio-description p {
+        padding: 0;
+        line-height: 30px;
+    }
+
+.card-img-top{
+    width:22%;
+}
+.red .w-100 {
+    width: 60% !important;
+}

@@ -1,0 +1,51 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Visual Studio
+.vs/
+*.VC.db
+*.VC.VC.opendb
+
+## Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww]in32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+msbuild.log
+msbuild.err
+msbuild.wrn
+
+## Publish
+publish/
+PublishProfiles/*.pubxml.user
+
+## Rider / VS Code
+.idea/
+.vscode/
+
+## Secrets / local config
+appsettings.*.local.json
+*.pfx
+secrets.json
+
+## Logs
+artifacts/
+*.log
+
+## OS files
+.DS_Store
+Thumbs.db
