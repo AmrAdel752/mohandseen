@@ -1,0 +1,54 @@
+@model IReadOnlyList<Mohandsen.ViewModels.Reviews.ReviewViewModel>
+@{
+    ViewData["Title"] = "التقييمات";
+}
+
+<div class="admin-panel">
+    <div class="admin-panel-header">
+        <h2>تقييمات المنتجات (@Model.Count)</h2>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <p class="admin-empty">لا توجد تقييمات بعد.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table admin-table align-middle">
+                <thead>
+                    <tr>
+                        <th>المنتج</th>
+                        <th>العميل</th>
+                        <th>التقييم</th>
+                        <th>التعليق</th>
+                        <th>التاريخ</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var review in Model)
+                    {
+                        <tr>
+                            <td>@review.ProductName</td>
+                            <td>@review.DisplayName</td>
+                            <td class="text-nowrap">
+                                @for (var i = 1; i <= 5; i++)
+                                {
+                                    <i class="fa-solid fa-star" style="color:@(i <= review.Rating ? "var(--accent-500)" : "var(--border)")"></i>
+                                }
+                            </td>
+                            <td style="max-width:320px;">@(string.IsNullOrWhiteSpace(review.Comment) ? "—" : review.Comment)</td>
+                            <td class="text-nowrap">@review.CreatedAt.ToString("yyyy-MM-dd")</td>
+                            <td class="text-nowrap">
+                                <form asp-action="Delete" asp-route-id="@review.Id" method="post" class="d-inline" onsubmit="return confirm('تأكيد حذف التقييم؟');">
+                                    <button type="submit" class="btn btn-sm admin-btn-ghost text-danger"><i class="fa-solid fa-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

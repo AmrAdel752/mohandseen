@@ -1,0 +1,24 @@
+@{
+    var code = ViewData["StatusCode"] as int? ?? 404;
+    var (icon, title, message) = code switch
+    {
+        404 => ("fa-map-signs", "الصفحة مش موجودة", "الصفحة اللي بتدور عليها اتشالت أو الرابط غلط. تقدر ترجع للرئيسية أو تدور في المنتجات."),
+        403 => ("fa-lock", "معندكش صلاحية", "مش معاك صلاحية توصل للصفحة دي. سجّل دخول بحساب مناسب أو ارجع للرئيسية."),
+        401 => ("fa-user-lock", "لازم تسجل دخول", "الصفحة دي محتاجة تسجيل دخول. سجّل دخول وجرب تاني."),
+        _ => ("fa-triangle-exclamation", "حصلت مشكلة", "حصل خطأ غير متوقع (كود " + code + "). حاول تاني أو ارجع للرئيسية.")
+    };
+    ViewData["Title"] = title;
+}
+
+<section class="error-page container">
+    <i class="fa-solid @icon" style="font-size: 3rem; color: var(--accent-500);"></i>
+    <div class="error-code">@code</div>
+    <h1 class="mb-3">@title</h1>
+    <p>@message</p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-brand btn-lg">
+            <i class="fa-solid fa-house me-2"></i>الرئيسية
+        </a>
+        <a asp-controller="Products" asp-action="Index" class="btn btn-outline-brand btn-lg">تصفح المنتجات</a>
+    </div>
+</section>

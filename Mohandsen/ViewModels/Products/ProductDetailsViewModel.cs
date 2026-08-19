@@ -1,3 +1,5 @@
+using Mohandsen.ViewModels.Reviews;
+
 namespace Mohandsen.ViewModels.Products
 {
     public class ProductDetailsViewModel
@@ -12,5 +14,9 @@ namespace Mohandsen.ViewModels.Products
         public int? CategoryId { get; set; }
         public IReadOnlyList<string> Tags { get; set; } = Array.Empty<string>();
         public IReadOnlyList<ProductListItemViewModel> RelatedProducts { get; set; } = Array.Empty<ProductListItemViewModel>();
+
+        public double AverageRating { get; set; }
+        public int ReviewCount { get; set; }
+        public IReadOnlyList<ReviewViewModel> Reviews { get; set; } = Array.Empty<ReviewViewModel>();
     }
 }

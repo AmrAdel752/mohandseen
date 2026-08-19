@@ -1,0 +1,103 @@
+@{
+    ViewData["Title"] = "من نحن";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <span class="hero-eyebrow"><i class="fa-solid fa-trowel-bricks"></i> قصة المهندسين</span>
+        <h1>بنسهل سوق مواد البناء في مصر</h1>
+        <p>منصة رقمية بتربط بين طالبي مواد البناء ومصادر التوريد، وتحول رحلة "دور، اطلب، تابع" لتجربة بسيطة وسريعة من مكان واحد.</p>
+    </div>
+</section>
+
+<section class="container my-5 py-3">
+    <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+            <span class="section-eyebrow">مين إحنا</span>
+            <h2 class="section-title">مشروع بدأ من احتياج حقيقي في السوق</h2>
+            <p class="text-muted-soft">
+                مواد البناء في مصر غالبًا بتتباع من غير أسعار واضحة، والعميل بيضطر يكلم أكتر من مكان
+                عشان يقارن. المهندسين اتبنت عشان تحل المشكلة دي: كتالوج واحد لأهم مواد البناء، طلب
+                عرض سعر بخطوة واحدة، ومتابعة الحالة أول بأول من حساب العميل.
+            </p>
+            <p class="text-muted-soft mb-0">
+                المشروع اتطور من فكرة تخرج جامعية لمنصة كاملة فيها كتالوج منتجات، نظام طلبات عروض
+                أسعار بحالات متابعة، لوحة تحكم لإدارة الطلبات والمنتجات، وتقييمات عملاء حقيقية على
+                كل منتج.
+            </p>
+        </div>
+        <div class="col-lg-6">
+            <div class="stat-band">
+                <div class="row g-4">
+                    <div class="col-6 stat-item">
+                        <strong>+150</strong>
+                        <span>مادة بناء متاحة</span>
+                    </div>
+                    <div class="col-6 stat-item">
+                        <strong>24/7</strong>
+                        <span>استلام الطلبات أونلاين</span>
+                    </div>
+                    <div class="col-6 stat-item">
+                        <strong>7</strong>
+                        <span>أقسام رئيسية</span>
+                    </div>
+                    <div class="col-6 stat-item">
+                        <strong>1</strong>
+                        <span>خطوة لطلب عرض سعر</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="Services">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-eyebrow">قيمنا</span>
+            <h2 class="section-title">إحنا بنشتغل إزاي</h2>
+            <p class="section-subtitle mx-auto">مبادئ بسيطة بتحكم كل خطوة في المنصة، من إضافة منتج لحد الرد على طلب.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="value-card">
+                    <div class="value-icon"><i class="fa-solid fa-eye"></i></div>
+                    <h5>شفافية</h5>
+                    <p class="text-muted-soft mb-0">أسعار واضحة وحالة طلب بتتحدث أول بأول.</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="value-card">
+                    <div class="value-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h5>سرعة</h5>
+                    <p class="text-muted-soft mb-0">طلب عرض سعر في أقل من دقيقة من أي منتج.</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="value-card">
+                    <div class="value-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h5>أمان</h5>
+                    <p class="text-muted-soft mb-0">حسابك وبياناتك محمية بنظام هوية آمن.</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="value-card">
+                    <div class="value-icon"><i class="fa-solid fa-comments"></i></div>
+                    <h5>قربنا من العميل</h5>
+                    <p class="text-muted-soft mb-0">تقييمات حقيقية وتواصل مباشر مع فريقنا.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="container my-5">
+    <div class="cta-band text-center">
+        <h2 class="mb-3">عايز تعرف أكتر أو عندك استفسار؟</h2>
+        <p class="mb-4">فريقنا جاهز يرد عليك، ابعتلنا رسالة أو اطلب عرض سعر دلوقتي.</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a asp-controller="Contact" asp-action="Index" class="btn btn-accent btn-lg">تواصل معنا</a>
+            <a asp-controller="PurchaesRequests" asp-action="Create" class="btn btn-outline-brand btn-lg">اطلب عرض سعر</a>
+        </div>
+    </div>
+</section>

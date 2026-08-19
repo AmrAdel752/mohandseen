@@ -20,6 +20,8 @@ namespace Mohandsen.Data
         public DbSet<Supplier> Suppliers { get; set; }
         public DbSet<PurchaesRequest> PurchaesRequests { get; set; }
         public DbSet<QuoteRequestItem> QuoteRequestItems { get; set; }
+        public DbSet<Review> Reviews { get; set; }
+        public DbSet<ContactMessage> ContactMessages { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -57,6 +59,12 @@ namespace Mohandsen.Data
             builder.Entity<QuoteRequestItem>()
                 .Property(item => item.Quantity)
                 .HasColumnType("decimal(18,2)");
+
+            builder.Entity<Review>()
+                .HasOne(review => review.Product)
+                .WithMany()
+                .HasForeignKey(review => review.ProductId)
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

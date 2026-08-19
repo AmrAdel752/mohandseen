@@ -14,13 +14,22 @@ project; rebuilt here into a production-shaped, portfolio-ready application.
   featured items, replacing the original hard-coded homepage cards.
 - **Quote request workflow** — anonymous or signed-in visitors submit a request; status moves
   through `Pending → UnderReview → Quoted → Accepted/Rejected → Completed`.
-- **Role-based admin console** (`/Admin/...`) — dashboard with live stats, product & category CRUD
-  with image uploads, all behind an `Admin` role policy.
+- **Product ratings & reviews** — signed-in customers rate and review any product once; average
+  rating rolls up onto catalog cards, product details, and an admin moderation screen.
+- **Contact form & inbox** — a public "تواصل معنا" page backed by a `ContactMessage` table, with
+  an admin inbox (unread badges, mark-as-read, delete) instead of a dead `mailto:`/`href="#"` link.
+- **Content pages** — About ("من نحن") and an FAQ ("الأسئلة الشائعة") accordion round out the site
+  beyond the core CRUD flows.
+- **Role-based admin console** (`/Admin/...`) — dashboard with live stats (including reviews and
+  unread messages), product & category CRUD with image uploads, review/message moderation, all
+  behind an `Admin` role policy.
 - **"My requests"** — signed-in customers track the status of every quote they've submitted.
 - **ASP.NET Core Identity** with seeded demo Admin/Customer accounts for local evaluation.
 - **RTL-first Arabic UI**, redesigned from scratch with a small custom design system (no UI kit).
+- **Branded error handling** — Arabic 404/error pages instead of the default ASP.NET scaffolding.
+- **CI** — GitHub Actions workflow builds and runs the test suite on every push/PR.
 - Upgraded from an unsupported **.NET 7** baseline to **.NET 8 LTS**.
-- xUnit test suite covering the service layer (quote requests, catalog, categories).
+- xUnit test suite covering the service layer (quote requests, catalog, categories, reviews, contact).
 
 ## Tech stack
 
@@ -97,8 +106,13 @@ dotnet test tests/Mohandsen.Tests/Mohandsen.Tests.csproj
 | Browse the catalog | `/Products` (search + category filter) |
 | Request a quote | Any product → "اطلب عرض سعر" → `/PurchaesRequests/Create` |
 | Track your requests | Sign in → `/PurchaesRequests/MyRequests` |
+| Rate & review a product | Sign in → any product page → "تقييمات العملاء" |
+| Send a contact message | `/Contact` |
+| Read About / FAQ | `/Home/About`, `/Home/Faq` |
 | Admin dashboard | Sign in as Admin → `/Admin/Dashboard` |
 | Manage products/categories | `/Admin/Products`, `/Admin/Categories` |
+| Moderate reviews | `/Admin/Reviews` (Admin only) |
+| Read contact inbox | `/Admin/ContactMessages` (Admin only) |
 | Review quote requests | `/PurchaesRequests` (Admin only) |
 
 ## Deployment notes

@@ -23,7 +23,25 @@
             {
                 <div class="product-card-category mb-2">@Model.CategoryName</div>
             }
-            <h1 class="mb-3">@Model.Name</h1>
+            <h1 class="mb-2">@Model.Name</h1>
+
+            <div class="rating-summary mb-3">
+                <span class="rating-stars">
+                    @for (var i = 1; i <= 5; i++)
+                    {
+                        <i class="fa-solid fa-star @(i <= Math.Round(Model.AverageRating) ? "" : "is-empty")"></i>
+                    }
+                </span>
+                @if (Model.ReviewCount > 0)
+                {
+                    <strong>@Model.AverageRating.ToString("0.0")</strong>
+                    <a href="#reviews" class="text-muted-soft">(@Model.ReviewCount تقييم)</a>
+                }
+                else
+                {
+                    <span class="text-muted-soft">لسه معملوش تقييمات، كن أول من يقيّم</span>
+                }
+            </div>
 
             @if (Model.Tags.Any())
             {
@@ -61,6 +79,89 @@
                    class="btn btn-brand btn-lg">
                     <i class="fa-solid fa-file-signature me-2"></i>اطلب عرض سعر لهذه المادة
                 </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="reviews" class="mt-5 pt-4 border-top">
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <h3 class="section-title mb-4">تقييمات العملاء (@Model.ReviewCount)</h3>
+
+                @if (TempData["ReviewSuccess"] is string reviewSuccess && !string.IsNullOrWhiteSpace(reviewSuccess))
+                {
+                    <div class="alert alert-success"><i class="fa-solid fa-circle-check me-1"></i> @reviewSuccess</div>
+                }
+                @if (TempData["ReviewError"] is string reviewError && !string.IsNullOrWhiteSpace(reviewError))
+                {
+                    <div class="alert alert-danger">@reviewError</div>
+                }
+
+                @if (!Model.Reviews.Any())
+                {
+                    <p class="text-muted-soft">لسه مفيش تقييمات على المنتج ده.</p>
+                }
+                else
+                {
+                    foreach (var review in Model.Reviews)
+                    {
+                        <div class="review-card">
+                            <div class="review-meta">
+                                <span class="review-author">@review.DisplayName</span>
+                                <span class="review-date">@review.CreatedAt.ToString("yyyy-MM-dd")</span>
+                            </div>
+                            <span class="rating-stars mb-2 d-inline-block">
+                                @for (var i = 1; i <= 5; i++)
+                                {
+                                    <i class="fa-solid fa-star @(i <= review.Rating ? "" : "is-empty")"></i>
+                                }
+                            </span>
+                            @if (!string.IsNullOrWhiteSpace(review.Comment))
+                            {
+                                <p class="mb-0 text-muted-soft">@review.Comment</p>
+                            }
+                        </div>
+                    }
+                }
+            </div>
+
+            <div class="col-lg-5">
+                <div class="form-card">
+                    <h5 class="mb-3">أضف تقييمك</h5>
+                    @if (User.Identity?.IsAuthenticated != true)
+                    {
+                        <p class="text-muted-soft">لازم تسجل دخول الأول عشان تقدر تضيف تقييم.</p>
+                        <a asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@Url.Action("Details", "Products", new { id = Model.Id })#reviews" class="btn btn-outline-brand w-100">تسجيل الدخول</a>
+                    }
+                    else if (ViewBag.CanReview != true)
+                    {
+                        <p class="text-muted-soft mb-0">شكرًا، أنت قيّمت المنتج ده قبل كده.</p>
+                    }
+                    else
+                    {
+                        <form asp-controller="Products" asp-action="AddReview" method="post">
+                            <input type="hidden" name="ProductId" value="@Model.Id" />
+                            <div class="mb-3">
+                                <label class="form-label">تقييمك</label>
+                                <select name="Rating" class="form-select" required>
+                                    <option value="">اختر تقييم</option>
+                                    <option value="5">ممتاز (5)</option>
+                                    <option value="4">جيد جدًا (4)</option>
+                                    <option value="3">جيد (3)</option>
+                                    <option value="2">مقبول (2)</option>
+                                    <option value="1">ضعيف (1)</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">تعليقك (اختياري)</label>
+                                <textarea name="Comment" class="form-control" rows="3" placeholder="شاركنا رأيك في المنتج..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-brand w-100">
+                                <i class="fa-solid fa-star me-2"></i>إرسال التقييم
+                            </button>
+                        </form>
+                    }
+                </div>
             </div>
         </div>
     </div>

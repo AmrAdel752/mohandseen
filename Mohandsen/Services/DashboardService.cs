@@ -45,6 +45,8 @@ namespace Mohandsen.Services
                 UnderReviewRequests = requests.Count(r => r.Status == RequestStatus.UnderReview),
                 QuotedRequests = requests.Count(r => r.Status == RequestStatus.Quoted),
                 CompletedRequests = requests.Count(r => r.Status == RequestStatus.Completed),
+                TotalReviews = await _context.Reviews.CountAsync(),
+                UnreadContactMessages = await _context.ContactMessages.CountAsync(m => !m.IsRead),
                 RecentRequests = recent
             };
         }

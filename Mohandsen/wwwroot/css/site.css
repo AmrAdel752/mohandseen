@@ -72,6 +72,7 @@ a {
 
 .text-muted-soft { color: var(--ink-500); }
 .green-color { color: var(--brand-600); }
+.text-brand { color: var(--brand-600); }
 
 ::selection {
   background: var(--brand-100);
@@ -524,6 +525,123 @@ a {
 .status-rejected { background: #fee2e2; color: #b91c1c; }
 .status-cancelled { background: #f1f5f9; color: #475569; }
 .status-completed { background: #ecfccb; color: #3f6212; }
+
+/* ---------- Inner-page hero (About/FAQ/Contact/error pages) ---------- */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 4.5rem 0 3.5rem;
+  background: linear-gradient(120deg, var(--brand-900), var(--brand-700) 55%, var(--brand-500));
+  color: #fff;
+  text-align: center;
+}
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -10%;
+  top: -30%;
+  width: 50%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, var(--accent-500) 0%, transparent 70%);
+  opacity: .3;
+  filter: blur(10px);
+}
+.page-hero .container { position: relative; z-index: 1; }
+.page-hero h1 { color: #fff; font-size: clamp(1.9rem, 3.6vw, 2.8rem); margin-bottom: .75rem; }
+.page-hero p { color: rgba(255,255,255,.88); font-size: 1.05rem; max-width: 42rem; margin: 0 auto; }
+
+/* ---------- Rating stars ---------- */
+.rating-stars { color: var(--accent-500); letter-spacing: .1rem; }
+.rating-stars .fa-star.is-empty { color: var(--border); }
+.rating-summary { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.rating-summary strong { font-size: 1.15rem; }
+
+.review-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.4rem;
+  background: var(--surface);
+}
+.review-card + .review-card { margin-top: 1rem; }
+.review-card .review-meta { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: .4rem; }
+.review-card .review-author { font-weight: 700; }
+.review-card .review-date { color: var(--ink-500); font-size: .82rem; }
+
+/* ---------- Testimonials ---------- */
+.testimonial-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  height: 100%;
+  box-shadow: var(--shadow-sm);
+}
+.testimonial-card .rating-stars { margin-bottom: .75rem; display: block; }
+.testimonial-card p.quote { color: var(--ink-700); font-style: normal; }
+.testimonial-author { display: flex; align-items: center; gap: .75rem; margin-top: 1.25rem; }
+.testimonial-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--brand-100);
+  color: var(--brand-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+.testimonial-author strong { display: block; }
+.testimonial-author span { color: var(--ink-500); font-size: .85rem; }
+
+/* ---------- Value / stat cards (About page) ---------- */
+.value-card { text-align: center; padding: 1.75rem 1.25rem; }
+.value-card .value-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--brand-100);
+  color: var(--brand-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin: 0 auto 1rem;
+}
+.stat-band { background: var(--surface-alt); border-radius: var(--radius-lg); padding: 2.5rem 1.5rem; }
+.stat-band .stat-item { text-align: center; }
+.stat-band .stat-item strong { display: block; font-size: 2.2rem; font-weight: 800; color: var(--brand-700); }
+.stat-band .stat-item span { color: var(--ink-500); }
+
+/* ---------- Error / status pages ---------- */
+.error-page { padding: 6rem 0; text-align: center; }
+.error-page .error-code {
+  font-size: clamp(4rem, 12vw, 7rem);
+  font-weight: 800;
+  color: var(--brand-600);
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+.error-page p { color: var(--ink-500); max-width: 34rem; margin: 0 auto 2rem; }
+
+/* ---------- Accordion (FAQ) ---------- */
+.faq-accordion .accordion-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md) !important;
+  margin-bottom: .9rem;
+  overflow: hidden;
+}
+.faq-accordion .accordion-button {
+  font-weight: 700;
+  color: var(--ink-900);
+  background: var(--surface);
+}
+.faq-accordion .accordion-button:not(.collapsed) {
+  background: var(--brand-50);
+  color: var(--brand-800);
+  box-shadow: none;
+}
+.faq-accordion .accordion-button:focus { box-shadow: none; border-color: var(--border); }
+.faq-accordion .accordion-body { color: var(--ink-500); }
 
 /* ---------- Footer ---------- */
 footer.footer {

@@ -1,0 +1,68 @@
+@model IReadOnlyList<Mohandsen.ViewModels.Contact.ContactMessageViewModel>
+@{
+    ViewData["Title"] = "رسائل التواصل";
+}
+
+<div class="admin-panel">
+    <div class="admin-panel-header">
+        <h2>رسائل التواصل (@Model.Count)</h2>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <p class="admin-empty">لا توجد رسائل بعد.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table admin-table align-middle">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>الاسم</th>
+                        <th>البيانات</th>
+                        <th>الموضوع</th>
+                        <th>الرسالة</th>
+                        <th>التاريخ</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var message in Model)
+                    {
+                        <tr class="@(message.IsRead ? "" : "fw-bold")">
+                            <td>
+                                @if (!message.IsRead)
+                                {
+                                    <span class="admin-badge-featured badge rounded-pill">جديدة</span>
+                                }
+                            </td>
+                            <td>@message.Name</td>
+                            <td>
+                                <div>@message.Email</div>
+                                @if (!string.IsNullOrWhiteSpace(message.Phone))
+                                {
+                                    <div class="text-muted-soft fw-normal">@message.Phone</div>
+                                }
+                            </td>
+                            <td>@message.Subject</td>
+                            <td style="max-width:320px;" class="fw-normal">@message.Message</td>
+                            <td class="text-nowrap fw-normal">@message.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td class="text-nowrap">
+                                @if (!message.IsRead)
+                                {
+                                    <form asp-action="MarkRead" asp-route-id="@message.Id" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-sm admin-btn-ghost" title="تحديد كمقروءة"><i class="fa-solid fa-envelope-open"></i></button>
+                                    </form>
+                                }
+                                <form asp-action="Delete" asp-route-id="@message.Id" method="post" class="d-inline" onsubmit="return confirm('تأكيد حذف الرسالة؟');">
+                                    <button type="submit" class="btn btn-sm admin-btn-ghost text-danger"><i class="fa-solid fa-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

@@ -258,10 +258,94 @@ the pre-upgrade baseline for history; all work described here is on top of that 
   anonymous quote request submission end-to-end to the Thank You page, admin dashboard/product
   CRUD with a real image upload/delete, My Requests) - all passing, no unhandled exceptions.
 
-### Remaining for a future pass
+### Remaining for a future pass (as of Phase 8)
 
 - Deployment to monsterasp.net and publishing to GitHub (pending hosting/repo details).
 - `Customer`/`Supplier`/`Employee` legacy entities are still unused by any real workflow - worth
   a decision on whether to keep, wire up, or remove for the final portfolio scope.
 - No automated CI (GitHub Actions) yet - natural next step once a GitHub remote exists.
+
+## Phase 9 - Content, Engagement Features, And CI
+
+Modernization date: 2026-08-20.
+
+Goal: the app was functionally complete after Phase 8 but still read as "a CRUD demo" rather than
+a rounded product - no marketing/support content, no reason for a returning visitor to interact
+beyond submitting one request, and no CI safety net. This pass added a content layer, a real
+customer-engagement feature (not just more CRUD), and build automation, in roughly equal measure.
+
+### Content pages
+
+- `Home/About` ("من نحن") - platform story, stats band, and value cards.
+- `Home/Faq` ("الأسئلة الشائعة") - a Bootstrap accordion answering the questions the flow itself
+  raises (do I need an account, what do request statuses mean, are catalog prices final, how do
+  reviews work, how is payment agreed).
+- Both are linked from the navbar and footer, replacing dead `href="#"` placeholders that were
+  still flagged in the Phase 0 audit.
+
+### Contact form and inbox
+
+- New `ContactMessage` entity/table, `IContactService`/`ContactService`, public `ContactController`
+  (`/Contact`) with server-side validation and a PRG success banner.
+- Admin inbox at `/Admin/ContactMessages` - unread badge, mark-as-read, delete - and an unread
+  count surfaced on the admin dashboard. This finally gives the footer's "تواصل معنا" content and
+  contact details a working destination instead of static text.
+
+### Product ratings & reviews
+
+- New `Review` entity (`ProductId`, `UserId`, `DisplayName`, `Rating` 1-5, `Comment`,
+  `CreatedAt`), one review per user per product, enforced in `ReviewService.CreateAsync`.
+- `IReviewService`/`ReviewService` - per-product review list, rating aggregation (single-product
+  and batched by product-id set to avoid N+1 queries across catalog/featured/admin grids),
+  duplicate-review guard, admin moderation (`GetAllForAdminAsync`/`DeleteAsync`).
+- `ProductCatalogService` now attaches `AverageRating`/`ReviewCount` to every list item and detail
+  view via a batched ratings lookup, so the rating shows consistently on catalog cards, the
+  homepage featured grid, product details, and the admin product list.
+- Product details page gained a reviews section: star summary, review list, and an inline review
+  form for authenticated users who haven't reviewed that product yet (with sign-in/already-reviewed
+  states handled explicitly). `ProductsController.AddReview` is the `[Authorize]`-gated POST target.
+- Admin moderation at `/Admin/Reviews` (delete only - reviews are otherwise customer-owned content).
+
+### Error handling polish
+
+- `app.UseStatusCodePagesWithReExecute("/Home/StatusCode/{0}")` plus a branded Arabic status page
+  (`Home/StatusCode`) replacing the raw ASP.NET 404 with a real 404/401/403 experience matching the
+  rest of the site.
+- `Views/Shared/Error.cshtml` rewritten in Arabic to match the design system instead of the default
+  English scaffolded template.
+
+### CI
+
+- `.github/workflows/ci.yml` - GitHub Actions workflow restoring, building (Release), and running
+  `dotnet test` against `Mohandsen.sln` on every push/PR to `main`/`master`. No remote existed yet
+  at the time of this pass; the workflow activates as soon as the repo is pushed to GitHub.
+
+### Tests
+
+- Added `ReviewServiceTests` (rating aggregation, duplicate-review rejection, delete) and
+  `ContactServiceTests` (create/unread-count, mark-read, delete) - 6 new tests, all against the
+  same EF Core InMemory pattern as the existing suite. Total: 20/20 passing.
+
+### Verification
+
+- `dotnet build Mohandsen.sln` - 0 warnings, 0 errors.
+- `dotnet test tests/Mohandsen.Tests` - 20/20 passing.
+- New migration `Phase9ContentAndEngagement` applied cleanly against the existing local SQL Server
+  Express database (additive: two new tables, no changes to existing ones).
+- Manual smoke test against a running instance, scripted end-to-end over HTTP (not just the UI):
+  admin login → `/Admin/Dashboard`, `/Admin/Reviews`, `/Admin/ContactMessages` all reachable;
+  anonymous contact-form submission → row created → visible in admin inbox; demo customer login →
+  product review submission → visible on the product page, the admin review list, and rolled up
+  into the catalog card's star rating; duplicate-review attempt correctly blocked with the
+  "already reviewed" state instead of the form; unauthenticated `/Admin/*` requests correctly
+  redirect to login (302); unknown route returns the branded 404 page. Test data created during
+  this pass was deleted afterward so the dev database was left clean.
+
+### Remaining for a future pass
+
+- Deployment to a public host and pushing this repo to GitHub (the CI workflow is ready but idle
+  until a remote exists).
+- `Customer`/`Supplier`/`Employee` legacy entities are still unused by any real workflow - still an
+  open decision, intentionally not touched in this pass to avoid schema churn unrelated to its goal.
+- Possible next engagement feature: a wishlist/saved-products list for signed-in customers.
 

@@ -40,6 +40,24 @@ namespace Mohandsen.Controllers
             return View();
         }
 
+        public IActionResult About()
+        {
+            return View();
+        }
+
+        public IActionResult Faq()
+        {
+            return View();
+        }
+
+        [Route("Home/StatusCode/{code:int}")]
+        public IActionResult StatusCodePage(int code)
+        {
+            Response.StatusCode = code;
+            ViewData["StatusCode"] = code;
+            return View("StatusCode");
+        }
+
         // Legacy material page routes (Phase 5): the catalog is now database-driven under
         // /Products. These redirect old bookmarked/indexed links to a pre-filtered search
         // instead of 404-ing or serving the old static/hard-coded pages.

@@ -44,9 +44,11 @@ namespace Mohandsen.Services
                 .ThenBy(category => category.Name)
                 .ToListAsync();
 
+            var ratings = await GetRatingsAsync(products.Select(p => p.Id));
+
             return new ProductCatalogViewModel
             {
-                Products = products.Select(ToListItem).ToList(),
+                Products = products.Select(p => ToListItem(p, ratings)).ToList(),
                 Categories = categories,
                 SearchTerm = searchTerm,
                 SelectedCategoryId = categoryId,
@@ -69,8 +71,10 @@ namespace Mohandsen.Services
                 .Where(p => p.CategoryId == product.CategoryId && p.Id != product.Id)
                 .OrderBy(p => p.Name)
                 .Take(4)
-                .Select(p => ToListItem(p))
                 .ToListAsync();
+
+            var ratings = await GetRatingsAsync(related.Select(p => p.Id).Append(product.Id));
+            var (average, count) = ratings.TryGetValue(product.Id, out var summary) ? summary : (0, 0);
 
             return new ProductDetailsViewModel
             {
@@ -83,7 +87,9 @@ namespace Mohandsen.Services
                 CategoryName = product.Category?.Name,
                 CategoryId = product.CategoryId,
                 Tags = product.TagList.ToList(),
-                RelatedProducts = related
+                RelatedProducts = related.Select(p => ToListItem(p, ratings)).ToList(),
+                AverageRating = average,
+                ReviewCount = count
             };
         }
 
@@ -96,7 +102,8 @@ namespace Mohandsen.Services
                 .Take(count)
                 .ToListAsync();
 
-            return products.Select(ToListItem).ToList();
+            var ratings = await GetRatingsAsync(products.Select(p => p.Id));
+            return products.Select(p => ToListItem(p, ratings)).ToList();
         }
 
         public async Task<IReadOnlyList<ProductListItemViewModel>> GetAllForAdminAsync()
@@ -106,7 +113,8 @@ namespace Mohandsen.Services
                 .OrderByDescending(p => p.CreatedAt)
                 .ToListAsync();
 
-            return products.Select(ToListItem).ToList();
+            var ratings = await GetRatingsAsync(products.Select(p => p.Id));
+            return products.Select(p => ToListItem(p, ratings)).ToList();
         }
 
         public async Task<ProductInput?> GetForEditAsync(int id)
@@ -196,8 +204,26 @@ namespace Mohandsen.Services
             return true;
         }
 
-        private static ProductListItemViewModel ToListItem(Product product)
+        private async Task<Dictionary<int, (double Average, int Count)>> GetRatingsAsync(IEnumerable<int> productIds)
         {
+            var ids = productIds.Distinct().ToList();
+            if (ids.Count == 0)
+            {
+                return new Dictionary<int, (double Average, int Count)>();
+            }
+
+            var grouped = await _context.Reviews
+                .Where(review => ids.Contains(review.ProductId))
+                .GroupBy(review => review.ProductId)
+                .Select(group => new { ProductId = group.Key, Average = group.Average(r => r.Rating), Count = group.Count() })
+                .ToListAsync();
+
+            return grouped.ToDictionary(g => g.ProductId, g => (g.Average, g.Count));
+        }
+
+        private static ProductListItemViewModel ToListItem(Product product, IReadOnlyDictionary<int, (double Average, int Count)> ratings)
+        {
+            var (average, count) = ratings.TryGetValue(product.Id, out var summary) ? summary : (0, 0);
             return new ProductListItemViewModel
             {
                 Id = product.Id,
@@ -208,7 +234,9 @@ namespace Mohandsen.Services
                 CategoryName = product.Category?.Name,
                 CategoryId = product.CategoryId,
                 Tags = product.TagList.ToList(),
-                IsFeatured = product.IsFeatured
+                IsFeatured = product.IsFeatured,
+                AverageRating = average,
+                ReviewCount = count
             };
         }
     }

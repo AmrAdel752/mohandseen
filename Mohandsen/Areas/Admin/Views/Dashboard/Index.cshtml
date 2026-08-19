@@ -51,6 +51,16 @@
         <span class="admin-stat-value">@Model.TotalCustomers</span>
         <span class="admin-stat-label">عميل مسجل</span>
     </div>
+    <div class="admin-mini-stat">
+        <span class="admin-stat-value">@Model.TotalReviews</span>
+        <span class="admin-stat-label">تقييم منتجات</span>
+    </div>
+    <div class="admin-mini-stat">
+        <a asp-area="Admin" asp-controller="ContactMessages" asp-action="Index" class="text-reset text-decoration-none">
+            <span class="admin-stat-value">@Model.UnreadContactMessages</span>
+            <span class="admin-stat-label">رسالة تواصل غير مقروءة</span>
+        </a>
+    </div>
 </div>
 
 <div class="admin-panel">

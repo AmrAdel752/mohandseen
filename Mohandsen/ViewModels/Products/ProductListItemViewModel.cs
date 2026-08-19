@@ -11,5 +11,8 @@ namespace Mohandsen.ViewModels.Products
         public int? CategoryId { get; set; }
         public IReadOnlyList<string> Tags { get; set; } = Array.Empty<string>();
         public bool IsFeatured { get; set; }
+
+        public double AverageRating { get; set; }
+        public int ReviewCount { get; set; }
     }
 }
