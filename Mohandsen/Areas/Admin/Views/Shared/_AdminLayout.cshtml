@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - لوحة تحكم المهندسين</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body class="admin-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <a class="admin-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                <i class="fa-solid fa-trowel-bricks"></i>
+                <span>المهندسين</span>
+            </a>
+            <nav class="admin-nav">
+                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                    <i class="fa-solid fa-gauge-high"></i> لوحة التحكم
+                </a>
+                <a asp-area="Admin" asp-controller="Products" asp-action="Index">
+                    <i class="fa-solid fa-boxes-stacked"></i> المنتجات
+                </a>
+                <a asp-area="Admin" asp-controller="Categories" asp-action="Index">
+                    <i class="fa-solid fa-layer-group"></i> الأقسام
+                </a>
+                <a asp-area="" asp-controller="PurchaesRequests" asp-action="Index">
+                    <i class="fa-solid fa-file-invoice"></i> طلبات عروض الأسعار
+                </a>
+                <a asp-area="" asp-controller="Customers" asp-action="Index">
+                    <i class="fa-solid fa-users"></i> العملاء
+                </a>
+            </nav>
+            <div class="admin-sidebar-footer">
+                <a asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> العودة للموقع
+                </a>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <button class="admin-toggle d-lg-none" type="button" aria-label="فتح القائمة">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h1 class="admin-page-title">@ViewData["Title"]</h1>
+                <partial name="_LoginPartial" />
+            </header>
+
+            <main class="admin-content">
+                @if (TempData["AdminSuccess"] is string successMessage && !string.IsNullOrWhiteSpace(successMessage))
+                {
+                    <div class="alert alert-success admin-alert"><i class="fa-solid fa-circle-check"></i> @successMessage</div>
+                }
+                @if (TempData["AdminError"] is string errorMessage && !string.IsNullOrWhiteSpace(errorMessage))
+                {
+                    <div class="alert alert-danger admin-alert"><i class="fa-solid fa-circle-exclamation"></i> @errorMessage</div>
+                }
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

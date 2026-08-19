@@ -1,0 +1,15 @@
+@model Mohandsen.ViewModels.Categories.CategoryInput
+@{
+    ViewData["Title"] = "قسم جديد";
+}
+
+<div class="admin-panel">
+    <div class="admin-panel-header">
+        <h2>إضافة قسم جديد</h2>
+    </div>
+    <partial name="_Form" model="Model" />
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

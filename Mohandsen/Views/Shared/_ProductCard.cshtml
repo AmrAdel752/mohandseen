@@ -1,0 +1,49 @@
+@model Mohandsen.ViewModels.Products.ProductListItemViewModel
+
+<div class="product-card">
+    <a asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id" class="product-card-media">
+        <img src="@(string.IsNullOrWhiteSpace(Model.ImagePath) ? "/img/placeholder-product.svg" : Model.ImagePath)" alt="@Model.Name" loading="lazy" />
+        @if (Model.IsFeatured)
+        {
+            <span class="product-card-featured"><i class="fa-solid fa-star"></i> مميز</span>
+        }
+    </a>
+    <div class="product-card-body">
+        @if (!string.IsNullOrWhiteSpace(Model.CategoryName))
+        {
+            <div class="product-card-category">@Model.CategoryName</div>
+        }
+        <h3 class="product-card-title">
+            <a asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id" class="text-reset text-decoration-none">@Model.Name</a>
+        </h3>
+        @if (Model.Tags.Any())
+        {
+            <div class="mb-2">
+                @foreach (var tag in Model.Tags.Take(3))
+                {
+                    <span class="tag-pill">@tag</span>
+                }
+            </div>
+        }
+        <div class="product-card-price">
+            @if (Model.Price > 0)
+            {
+                <text>@Model.Price.ToString("N0") ج.م</text>
+                @if (!string.IsNullOrWhiteSpace(Model.Unit))
+                {
+                    <span class="text-muted-soft"> / @Model.Unit</span>
+                }
+            }
+            else
+            {
+                <span class="text-muted-soft">السعر عند الطلب</span>
+            }
+        </div>
+        <div class="product-card-footer">
+            <a asp-controller="PurchaesRequests" asp-action="Create"
+               asp-route-productName="@Model.Name" asp-route-unit="@Model.Unit"
+               class="btn btn-brand btn-sm">طلب شراء</a>
+            <a asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-brand btn-sm">التفاصيل</a>
+        </div>
+    </div>
+</div>

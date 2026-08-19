@@ -21,7 +21,23 @@ namespace Mohandsen.Services
                 .OrderByDescending(request => request.RequestDate)
                 .ToListAsync();
 
-            return requests.Select(request => new QuoteRequestSummaryViewModel
+            return requests.Select(ToSummary).ToList();
+        }
+
+        public async Task<IReadOnlyList<QuoteRequestSummaryViewModel>> GetByUserAsync(string customerUserId)
+        {
+            var requests = await _context.PurchaesRequests
+                .Include(request => request.Items)
+                .Where(request => request.CustomerUserId == customerUserId)
+                .OrderByDescending(request => request.RequestDate)
+                .ToListAsync();
+
+            return requests.Select(ToSummary).ToList();
+        }
+
+        private static QuoteRequestSummaryViewModel ToSummary(PurchaesRequest request)
+        {
+            return new QuoteRequestSummaryViewModel
             {
                 Id = request.ID_PR,
                 RequestNumber = GetDisplayNumber(request),
@@ -32,7 +48,7 @@ namespace Mohandsen.Services
                 RequestDate = request.RequestDate,
                 Status = request.Status,
                 MaterialSummary = GetMaterialSummary(request)
-            }).ToList();
+            };
         }
 
         public async Task<QuoteRequestDetailsViewModel?> GetDetailsAsync(int id)

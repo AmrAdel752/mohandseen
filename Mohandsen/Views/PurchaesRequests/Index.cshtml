@@ -1,42 +1,56 @@
 @model IEnumerable<Mohandsen.ViewModels.QuoteRequests.QuoteRequestSummaryViewModel>
 
 @{
-    ViewData["Title"] = "Requests";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "طلبات عروض الأسعار";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
 }
 
-<h1>Requests</h1>
+<div class="admin-panel">
+    <div class="admin-panel-header">
+        <h2>كل الطلبات (@Model.Count())</h2>
+    </div>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Number</th>
-            <th>Customer</th>
-            <th>Material</th>
-            <th>Contact</th>
-            <th>Date</th>
-            <th>Status</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>@item.RequestNumber</td>
-            <td>@item.CustomerName</td>
-            <td>@item.MaterialSummary</td>
-            <td>
-                <div>@item.Email</div>
-                <div>@item.ContactPhone</div>
-            </td>
-            <td>@item.RequestDate.ToString("yyyy-MM-dd")</td>
-            <td>@item.Status</td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+    @if (!Model.Any())
+    {
+        <p class="admin-empty">لا توجد طلبات حتى الآن.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table admin-table align-middle">
+                <thead>
+                    <tr>
+                        <th>رقم الطلب</th>
+                        <th>العميل</th>
+                        <th>المادة</th>
+                        <th>التواصل</th>
+                        <th>التاريخ</th>
+                        <th>الحالة</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.RequestNumber</td>
+                            <td>@item.CustomerName</td>
+                            <td>@item.MaterialSummary</td>
+                            <td>
+                                <div class="small">@item.Email</div>
+                                <div class="small text-muted-soft">@item.ContactPhone</div>
+                            </td>
+                            <td>@item.RequestDate.ToString("yyyy-MM-dd")</td>
+                            <td><span class="status-badge status-@item.Status.ToString().ToLower()">@item.Status</span></td>
+                            <td class="text-nowrap">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm admin-btn-ghost"><i class="fa-solid fa-eye"></i></a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm admin-btn-ghost"><i class="fa-solid fa-pen"></i></a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm admin-btn-ghost text-danger"><i class="fa-solid fa-trash"></i></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

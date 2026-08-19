@@ -6,7 +6,6 @@ using Mohandsen.ViewModels.QuoteRequests;
 
 namespace Mohandsen.Controllers
 {
-    [Authorize(Policy = ApplicationPolicies.AdminOnly)]
     public class PurchaesRequestsController : Controller
     {
         private readonly IQuoteRequestService _quoteRequestService;
@@ -20,12 +19,27 @@ namespace Mohandsen.Controllers
             _userManager = userManager;
         }
 
+        [Authorize(Policy = ApplicationPolicies.AdminOnly)]
         public async Task<IActionResult> Index()
         {
             var requests = await _quoteRequestService.GetAllAsync();
             return View(requests);
         }
 
+        [Authorize]
+        public async Task<IActionResult> MyRequests()
+        {
+            var userId = _userManager.GetUserId(User);
+            if (userId == null)
+            {
+                return Challenge();
+            }
+
+            var requests = await _quoteRequestService.GetByUserAsync(userId);
+            return View(requests);
+        }
+
+        [Authorize(Policy = ApplicationPolicies.AdminOnly)]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -38,9 +52,19 @@ namespace Mohandsen.Controllers
         }
 
         [AllowAnonymous]
-        public IActionResult Create()
+        public IActionResult Create(string? productName, string? unit)
         {
-            return View(new CreateQuoteRequestInput());
+            var input = new CreateQuoteRequestInput();
+            if (!string.IsNullOrWhiteSpace(productName))
+            {
+                input.ProductName = productName;
+            }
+            if (!string.IsNullOrWhiteSpace(unit))
+            {
+                input.Unit = unit;
+            }
+
+            return View(input);
         }
 
         [HttpPost]
@@ -68,6 +92,7 @@ namespace Mohandsen.Controllers
             return View();
         }
 
+        [Authorize(Policy = ApplicationPolicies.AdminOnly)]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -80,6 +105,7 @@ namespace Mohandsen.Controllers
         }
 
         [HttpPost]
+        [Authorize(Policy = ApplicationPolicies.AdminOnly)]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, EditQuoteRequestInput input)
         {
@@ -97,6 +123,7 @@ namespace Mohandsen.Controllers
             return updated ? RedirectToAction(nameof(Index)) : NotFound();
         }
 
+        [Authorize(Policy = ApplicationPolicies.AdminOnly)]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -109,6 +136,7 @@ namespace Mohandsen.Controllers
         }
 
         [HttpPost, ActionName("Delete")]
+        [Authorize(Policy = ApplicationPolicies.AdminOnly)]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {

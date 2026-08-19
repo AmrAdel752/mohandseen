@@ -1,0 +1,82 @@
+@model Mohandsen.ViewModels.Products.ProductDetailsViewModel
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<section class="container py-5">
+    <nav class="mb-4" style="font-size:.9rem">
+        <a asp-controller="Home" asp-action="Index" class="text-muted-soft">الرئيسية</a>
+        <span class="text-muted-soft mx-1">/</span>
+        <a asp-controller="Products" asp-action="Index" class="text-muted-soft">المنتجات</a>
+        <span class="text-muted-soft mx-1">/</span>
+        <span>@Model.Name</span>
+    </nav>
+
+    <div class="row g-5">
+        <div class="col-lg-6">
+            <div class="rounded-xl overflow-hidden shadow-soft">
+                <img src="@(string.IsNullOrWhiteSpace(Model.ImagePath) ? "/img/placeholder-product.svg" : Model.ImagePath)" alt="@Model.Name" class="w-100" style="aspect-ratio:4/3;object-fit:cover;" />
+            </div>
+        </div>
+        <div class="col-lg-6">
+            @if (!string.IsNullOrWhiteSpace(Model.CategoryName))
+            {
+                <div class="product-card-category mb-2">@Model.CategoryName</div>
+            }
+            <h1 class="mb-3">@Model.Name</h1>
+
+            @if (Model.Tags.Any())
+            {
+                <div class="mb-3">
+                    @foreach (var tag in Model.Tags)
+                    {
+                        <span class="tag-pill">@tag</span>
+                    }
+                </div>
+            }
+
+            <div class="mb-4">
+                @if (Model.Price > 0)
+                {
+                    <span class="fs-3 fw-bold">@Model.Price.ToString("N0") ج.م</span>
+                    @if (!string.IsNullOrWhiteSpace(Model.Unit))
+                    {
+                        <span class="text-muted-soft"> / @Model.Unit</span>
+                    }
+                }
+                else
+                {
+                    <span class="fs-5 text-muted-soft">السعر عند الطلب</span>
+                }
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Description))
+            {
+                <p class="text-muted-soft">@Model.Description</p>
+            }
+
+            <div class="d-flex gap-3 mt-4">
+                <a asp-controller="PurchaesRequests" asp-action="Create"
+                   asp-route-productName="@Model.Name" asp-route-unit="@Model.Unit"
+                   class="btn btn-brand btn-lg">
+                    <i class="fa-solid fa-file-signature me-2"></i>اطلب عرض سعر لهذه المادة
+                </a>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.RelatedProducts.Any())
+    {
+        <div class="mt-5 pt-4">
+            <h3 class="section-title mb-4">منتجات مشابهة</h3>
+            <div class="row g-4">
+                @foreach (var related in Model.RelatedProducts)
+                {
+                    <div class="col-6 col-lg-3">
+                        <partial name="_ProductCard" model="related" />
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</section>

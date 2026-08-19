@@ -1,0 +1,68 @@
+@model Mohandsen.ViewModels.Products.ProductCatalogViewModel
+@{
+    ViewData["Title"] = "المنتجات";
+}
+
+<section class="bg-surface-alt py-5">
+    <div class="container">
+        <span class="section-eyebrow">الكتالوج</span>
+        <h1 class="section-title">كل مواد البناء</h1>
+        <p class="section-subtitle">دور على المادة اللي محتاجها، أو فلتر حسب القسم.</p>
+
+        <form method="get" class="row g-2 mt-3">
+            <div class="col-md-8">
+                <div class="nav-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" name="q" value="@Model.SearchTerm" class="form-control" placeholder="ابحث باسم المادة..." />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select name="categoryId" class="form-select" onchange="this.form.submit()">
+                    <option value="">كل الأقسام</option>
+                    @foreach (var category in Model.Categories)
+                    {
+                        <option value="@category.Id" selected="@(Model.SelectedCategoryId == category.Id)">@category.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-1 d-grid">
+                <button type="submit" class="btn btn-brand">بحث</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="category-strip mb-4">
+        <a class="category-chip @(Model.SelectedCategoryId == null ? "active" : "")" asp-controller="Products" asp-action="Index" asp-route-q="@Model.SearchTerm">
+            <i class="fa-solid fa-border-all"></i> الكل
+        </a>
+        @foreach (var category in Model.Categories)
+        {
+            <a class="category-chip @(Model.SelectedCategoryId == category.Id ? "active" : "")" asp-controller="Products" asp-action="Index" asp-route-categoryId="@category.Id" asp-route-q="@Model.SearchTerm">
+                <i class="@(category.IconClass ?? "fa-solid fa-layer-group")"></i> @category.Name
+            </a>
+        }
+    </div>
+
+    <p class="text-muted-soft mb-4">@Model.TotalCount نتيجة</p>
+
+    @if (!Model.Products.Any())
+    {
+        <div class="form-card text-center py-5">
+            <i class="fa-solid fa-box-open fa-2x text-muted-soft mb-3"></i>
+            <p class="mb-0 text-muted-soft">مفيش منتجات مطابقة لبحثك.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var product in Model.Products)
+            {
+                <div class="col-6 col-lg-3">
+                    <partial name="_ProductCard" model="product" />
+                </div>
+            }
+        </div>
+    }
+</section>

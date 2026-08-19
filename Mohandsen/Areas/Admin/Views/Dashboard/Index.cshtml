@@ -1,0 +1,94 @@
+@model Mohandsen.ViewModels.Admin.DashboardViewModel
+@{
+    ViewData["Title"] = "لوحة التحكم";
+}
+
+<div class="admin-stats-grid">
+    <div class="admin-stat-card">
+        <div class="admin-stat-icon bg-brand"><i class="fa-solid fa-boxes-stacked"></i></div>
+        <div>
+            <span class="admin-stat-value">@Model.TotalProducts</span>
+            <span class="admin-stat-label">منتج في الكتالوج</span>
+        </div>
+    </div>
+    <div class="admin-stat-card">
+        <div class="admin-stat-icon bg-accent"><i class="fa-solid fa-layer-group"></i></div>
+        <div>
+            <span class="admin-stat-value">@Model.TotalCategories</span>
+            <span class="admin-stat-label">قسم</span>
+        </div>
+    </div>
+    <div class="admin-stat-card">
+        <div class="admin-stat-icon bg-info"><i class="fa-solid fa-file-invoice"></i></div>
+        <div>
+            <span class="admin-stat-value">@Model.TotalRequests</span>
+            <span class="admin-stat-label">إجمالي طلبات عروض الأسعار</span>
+        </div>
+    </div>
+    <div class="admin-stat-card">
+        <div class="admin-stat-icon bg-warning"><i class="fa-solid fa-hourglass-half"></i></div>
+        <div>
+            <span class="admin-stat-value">@Model.PendingRequests</span>
+            <span class="admin-stat-label">قيد الانتظار</span>
+        </div>
+    </div>
+</div>
+
+<div class="admin-stats-grid admin-stats-grid-secondary">
+    <div class="admin-mini-stat">
+        <span class="admin-stat-value">@Model.UnderReviewRequests</span>
+        <span class="admin-stat-label">قيد المراجعة</span>
+    </div>
+    <div class="admin-mini-stat">
+        <span class="admin-stat-value">@Model.QuotedRequests</span>
+        <span class="admin-stat-label">تم تسعيرها</span>
+    </div>
+    <div class="admin-mini-stat">
+        <span class="admin-stat-value">@Model.CompletedRequests</span>
+        <span class="admin-stat-label">مكتملة</span>
+    </div>
+    <div class="admin-mini-stat">
+        <span class="admin-stat-value">@Model.TotalCustomers</span>
+        <span class="admin-stat-label">عميل مسجل</span>
+    </div>
+</div>
+
+<div class="admin-panel">
+    <div class="admin-panel-header">
+        <h2>أحدث طلبات عروض الأسعار</h2>
+        <a asp-area="" asp-controller="PurchaesRequests" asp-action="Index" class="admin-link">عرض الكل <i class="fa-solid fa-arrow-left"></i></a>
+    </div>
+
+    @if (!Model.RecentRequests.Any())
+    {
+        <p class="admin-empty">لا توجد طلبات حتى الآن.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table admin-table align-middle">
+                <thead>
+                    <tr>
+                        <th>رقم الطلب</th>
+                        <th>العميل</th>
+                        <th>المادة</th>
+                        <th>الحالة</th>
+                        <th>التاريخ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var request in Model.RecentRequests)
+                    {
+                        <tr>
+                            <td>@request.RequestNumber</td>
+                            <td>@request.CustomerName</td>
+                            <td>@request.MaterialSummary</td>
+                            <td><span class="status-badge status-@request.Status.ToString().ToLower()">@request.Status</span></td>
+                            <td>@request.RequestDate.ToString("yyyy-MM-dd")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

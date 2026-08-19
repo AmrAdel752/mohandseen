@@ -1,22 +1,33 @@
-﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Mohandsen.Models;
-using System.Diagnostics;
+using Mohandsen.Services;
+using Mohandsen.ViewModels.Home;
 
 namespace Mohandsen.Controllers
 {
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        private readonly IProductCatalogService _productCatalogService;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(
+            ILogger<HomeController> logger,
+            IProductCatalogService productCatalogService)
         {
             _logger = logger;
+            _productCatalogService = productCatalogService;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var catalog = await _productCatalogService.GetCatalogAsync(null, null);
+            var model = new HomeViewModel
+            {
+                FeaturedProducts = await _productCatalogService.GetFeaturedAsync(8),
+                Categories = catalog.Categories,
+                TotalProducts = catalog.TotalCount
+            };
+
+            return View(model);
         }
 
         public IActionResult Privacy()
@@ -24,62 +35,27 @@ namespace Mohandsen.Controllers
             return View();
         }
 
-
-        public IActionResult Steel()
+        public IActionResult Terms()
         {
             return View();
         }
 
-        public IActionResult Bluk_Cement()
-        {
-            return View();
-        }
-
-        public IActionResult Cement_Block()
-        {
-            return View();
-        }
-
-        public IActionResult Ready_Mixed_Concrete()
-        {
-            return View();
-        }
-
-        public IActionResult Red_Block()
-        {
-            return View();
-        }
-
-        public IActionResult Solid_Cement_Block()
-        {
-            return View();
-        }
-
-        public IActionResult EnterLock()
-        {
-            return View();
-        }
-
-        public IActionResult Sand()
-        {
-            return View();
-        }
-
-        public IActionResult Eleccric()
-        {
-            return View();
-        }
+        // Legacy material page routes (Phase 5): the catalog is now database-driven under
+        // /Products. These redirect old bookmarked/indexed links to a pre-filtered search
+        // instead of 404-ing or serving the old static/hard-coded pages.
+        public IActionResult Steel() => RedirectToAction("Index", "Products", new { q = "حديد" });
+        public IActionResult Bluk_Cement() => RedirectToAction("Index", "Products", new { q = "أسمنت" });
+        public IActionResult Cement_Block() => RedirectToAction("Index", "Products", new { q = "بلوك" });
+        public IActionResult Ready_Mixed_Concrete() => RedirectToAction("Index", "Products", new { q = "خرسانة" });
+        public IActionResult Red_Block() => RedirectToAction("Index", "Products", new { q = "طوب أحمر" });
+        public IActionResult Solid_Cement_Block() => RedirectToAction("Index", "Products", new { q = "طوب أسمنتي" });
+        public IActionResult EnterLock() => RedirectToAction("Index", "Products", new { q = "بلاط" });
+        public IActionResult Sand() => RedirectToAction("Index", "Products", new { q = "رمل" });
+        public IActionResult Eleccric() => RedirectToAction("Index", "Products", new { q = "كهرباء" });
 
         public IActionResult PurchaseRequest()
         {
             return RedirectToAction("Create", "PurchaesRequests");
         }
-
-        public IActionResult Terms()
-        {
-            return View();
-
-        }
-
     }
 }

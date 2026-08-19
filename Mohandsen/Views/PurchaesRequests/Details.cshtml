@@ -1,58 +1,60 @@
 @model Mohandsen.ViewModels.QuoteRequests.QuoteRequestDetailsViewModel
 
 @{
-    ViewData["Title"] = "Details";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "تفاصيل الطلب";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
 }
 
-<h1>Details</h1>
+<div class="admin-panel">
+    <div class="admin-panel-header">
+        <h2>طلب @Model.RequestNumber</h2>
+        <span class="status-badge status-@Model.Status.ToString().ToLower()">@Model.Status</span>
+    </div>
 
-<div>
-    <h4>Quote Request @Model.RequestNumber</h4>
-    <hr />
     <dl class="row">
-        <dt class="col-sm-2">Customer</dt>
+        <dt class="col-sm-2">العميل</dt>
         <dd class="col-sm-10">@Model.CustomerName</dd>
-        <dt class="col-sm-2">Address</dt>
+        <dt class="col-sm-2">العنوان</dt>
         <dd class="col-sm-10">@Model.Address</dd>
-        <dt class="col-sm-2">Phone</dt>
+        <dt class="col-sm-2">الهاتف</dt>
         <dd class="col-sm-10">@Model.ContactPhone</dd>
-        <dt class="col-sm-2">Email</dt>
+        <dt class="col-sm-2">البريد الإلكتروني</dt>
         <dd class="col-sm-10">@Model.Email</dd>
-        <dt class="col-sm-2">Date</dt>
+        <dt class="col-sm-2">التاريخ</dt>
         <dd class="col-sm-10">@Model.RequestDate.ToString("yyyy-MM-dd HH:mm")</dd>
-        <dt class="col-sm-2">Status</dt>
-        <dd class="col-sm-10">@Model.Status</dd>
-        <dt class="col-sm-2">Payment terms</dt>
+        <dt class="col-sm-2">شروط الدفع</dt>
         <dd class="col-sm-10">@Model.PayTerms</dd>
-        <dt class="col-sm-2">Notes</dt>
+        <dt class="col-sm-2">ملاحظات</dt>
         <dd class="col-sm-10">@Model.Notes</dd>
     </dl>
 
-    <h5>Items</h5>
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Material</th>
-                <th>Quantity</th>
-                <th>Unit</th>
-                <th>Notes</th>
-            </tr>
-        </thead>
-        <tbody>
-        @foreach (var item in Model.Items)
-        {
-            <tr>
-                <td>@item.ProductName</td>
-                <td>@item.Quantity</td>
-                <td>@item.Unit</td>
-                <td>@item.Notes</td>
-            </tr>
-        }
-        </tbody>
-    </table>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-card">Edit</a> |
-    <a asp-action="Index" class="btn btn-card">Back to List</a>
+    <h5 class="mt-4 mb-3">المواد المطلوبة</h5>
+    <div class="table-responsive">
+        <table class="table admin-table align-middle">
+            <thead>
+                <tr>
+                    <th>المادة</th>
+                    <th>الكمية</th>
+                    <th>الوحدة</th>
+                    <th>ملاحظات</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>@item.ProductName</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.Unit</td>
+                        <td>@item.Notes</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="admin-form-actions">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn admin-btn-primary"><i class="fa-solid fa-pen"></i> تعديل</a>
+        <a asp-action="Index" class="btn admin-btn-ghost">العودة للقائمة</a>
+    </div>
 </div>

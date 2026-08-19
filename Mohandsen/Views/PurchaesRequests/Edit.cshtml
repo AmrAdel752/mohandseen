@@ -1,43 +1,43 @@
 @model Mohandsen.ViewModels.QuoteRequests.EditQuoteRequestInput
+@using Mohandsen.Models
 
 @{
-    ViewData["Title"] = "Edit";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "تعديل الطلب";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
 }
 
-<h1>Edit</h1>
-
-<h4>Quote Request @Model.RequestNumber</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="Id" />
-            <div class="form-group">
-                <label asp-for="Status" class="control-label"></label>
-                <select asp-for="Status" asp-items="Html.GetEnumSelectList<RequestStatus>()" class="form-control"></select>
-                <span asp-validation-for="Status" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="PayTerms" class="control-label"></label>
-                <input asp-for="PayTerms" class="form-control" />
-                <span asp-validation-for="PayTerms" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Notes" class="control-label"></label>
-                <textarea asp-for="Notes" class="form-control"></textarea>
-                <span asp-validation-for="Notes" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary btn-card mt-3" />
-            </div>
-        </form>
+<div class="admin-panel">
+    <div class="admin-panel-header">
+        <h2>تعديل طلب @Model.RequestNumber</h2>
     </div>
-</div>
 
-<div>
-    <a asp-action="Index" class="btn btn-card mt-3">Back to List</a>
+    <form asp-action="Edit" method="post" class="admin-form">
+        <div asp-validation-summary="ModelOnly" class="admin-validation-summary"></div>
+        <input type="hidden" asp-for="Id" />
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label asp-for="Status" class="form-label"></label>
+                <select asp-for="Status" asp-items="Html.GetEnumSelectList<RequestStatus>()" class="form-select"></select>
+                <span asp-validation-for="Status" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="PayTerms" class="form-label"></label>
+                <input asp-for="PayTerms" class="form-control" />
+                <span asp-validation-for="PayTerms" class="text-danger small"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Notes" class="form-label"></label>
+                <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Notes" class="text-danger small"></span>
+            </div>
+        </div>
+
+        <div class="admin-form-actions">
+            <button type="submit" class="btn admin-btn-primary"><i class="fa-solid fa-check"></i> حفظ</button>
+            <a asp-action="Index" class="btn admin-btn-ghost">إلغاء</a>
+        </div>
+    </form>
 </div>
 
 @section Scripts {

@@ -1,0 +1,49 @@
+@model IReadOnlyList<Mohandsen.ViewModels.Categories.CategoryListItemViewModel>
+@{
+    ViewData["Title"] = "الأقسام";
+}
+
+<div class="admin-panel">
+    <div class="admin-panel-header">
+        <h2>أقسام الكتالوج (@Model.Count)</h2>
+        <a asp-action="Create" class="btn admin-btn-primary"><i class="fa-solid fa-plus"></i> قسم جديد</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <p class="admin-empty">لا توجد أقسام بعد.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table admin-table align-middle">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>الاسم</th>
+                        <th>عدد المنتجات</th>
+                        <th>الترتيب</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var category in Model)
+                    {
+                        <tr>
+                            <td><i class="@(category.IconClass ?? "fa-solid fa-layer-group") admin-category-icon"></i></td>
+                            <td>@category.Name</td>
+                            <td>@category.ProductCount</td>
+                            <td>@category.SortOrder</td>
+                            <td class="text-nowrap">
+                                <a asp-action="Edit" asp-route-id="@category.Id" class="btn btn-sm admin-btn-ghost"><i class="fa-solid fa-pen"></i></a>
+                                <form asp-action="Delete" asp-route-id="@category.Id" method="post" class="d-inline" onsubmit="return confirm('تأكيد حذف القسم؟');">
+                                    <button type="submit" class="btn btn-sm admin-btn-ghost text-danger"><i class="fa-solid fa-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

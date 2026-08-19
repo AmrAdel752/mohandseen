@@ -33,6 +33,10 @@ builder.Services.AddRazorPages();
 builder.Services.AddTransient<IEmailSender, DevelopmentEmailSender>();
 builder.Services.AddScoped<IQuoteRequestService, QuoteRequestService>();
 builder.Services.AddScoped<ICustomerService, CustomerService>();
+builder.Services.AddScoped<IProductCatalogService, ProductCatalogService>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
+builder.Services.AddScoped<IFileUploadService, FileUploadService>();
 
 var app = builder.Build();
 
@@ -66,5 +70,6 @@ app.MapControllerRoute(
 app.MapRazorPages();
 
 await IdentitySeedData.SeedAsync(app.Services, app.Environment, app.Configuration);
+await CatalogSeedData.SeedAsync(app.Services, app.Environment, app.Configuration);
 
 app.Run();

@@ -1,0 +1,58 @@
+@model IReadOnlyList<Mohandsen.ViewModels.Products.ProductListItemViewModel>
+@{
+    ViewData["Title"] = "المنتجات";
+}
+
+<div class="admin-panel">
+    <div class="admin-panel-header">
+        <h2>كل المنتجات (@Model.Count)</h2>
+        <a asp-action="Create" class="btn admin-btn-primary"><i class="fa-solid fa-plus"></i> منتج جديد</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <p class="admin-empty">لا توجد منتجات بعد. ابدأ بإضافة أول منتج في الكتالوج.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table admin-table align-middle">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>الاسم</th>
+                        <th>القسم</th>
+                        <th>السعر</th>
+                        <th>مميز</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var product in Model)
+                    {
+                        <tr>
+                            <td>
+                                <img src="@(string.IsNullOrWhiteSpace(product.ImagePath) ? "/img/placeholder-product.svg" : product.ImagePath)" alt="@product.Name" class="admin-thumb" />
+                            </td>
+                            <td>@product.Name</td>
+                            <td>@(product.CategoryName ?? "—")</td>
+                            <td>@(product.Price > 0 ? product.Price.ToString("N0") + " ج.م" : "عند الطلب")</td>
+                            <td>
+                                @if (product.IsFeatured)
+                                {
+                                    <span class="badge admin-badge-featured"><i class="fa-solid fa-star"></i> مميز</span>
+                                }
+                            </td>
+                            <td class="text-nowrap">
+                                <a asp-action="Edit" asp-route-id="@product.Id" class="btn btn-sm admin-btn-ghost"><i class="fa-solid fa-pen"></i></a>
+                                <form asp-action="Delete" asp-route-id="@product.Id" method="post" class="d-inline" onsubmit="return confirm('تأكيد حذف المنتج؟');">
+                                    <button type="submit" class="btn btn-sm admin-btn-ghost text-danger"><i class="fa-solid fa-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

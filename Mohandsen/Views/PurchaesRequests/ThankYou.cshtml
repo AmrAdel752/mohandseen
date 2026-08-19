@@ -1,11 +1,23 @@
 @{
-    ViewData["Title"] = "Request submitted";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "تم إرسال طلبك";
 }
 
-<h1>Request submitted</h1>
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 text-center">
+            <div class="form-card py-5">
+                <div class="step-icon mx-auto mb-4" style="width:84px;height:84px;font-size:2.2rem;">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h1 class="section-title">تم إرسال طلبك بنجاح</h1>
+                <p class="section-subtitle mx-auto">هيتواصل معاك فريقنا في أقرب وقت لمراجعة الطلب وإرسال عرض السعر.</p>
+                <p class="text-muted-soft">رقم الطلب المرجعي: <strong>#@ViewData["RequestId"]</strong></p>
 
-<p>Your request has been received.</p>
-<p>Reference: @ViewData["RequestId"]</p>
-
-<a asp-controller="Home" asp-action="Index" class="btn btn-card">Back to home</a>
+                <div class="d-flex justify-content-center gap-3 mt-4">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-brand">العودة للرئيسية</a>
+                    <a asp-controller="Products" asp-action="Index" class="btn btn-brand">تصفح المزيد من المنتجات</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

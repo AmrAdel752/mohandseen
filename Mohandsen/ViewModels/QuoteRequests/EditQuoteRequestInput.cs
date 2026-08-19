@@ -10,13 +10,15 @@ namespace Mohandsen.ViewModels.QuoteRequests
         public string? RequestNumber { get; set; }
 
         [Required]
+        [Display(Name = "الحالة")]
         public RequestStatus Status { get; set; }
 
         [StringLength(100)]
-        [Display(Name = "Payment terms")]
+        [Display(Name = "شروط الدفع")]
         public string? PayTerms { get; set; }
 
         [StringLength(1000)]
+        [Display(Name = "ملاحظات")]
         public string? Notes { get; set; }
     }
 }

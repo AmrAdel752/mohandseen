@@ -1,0 +1,15 @@
+@model Mohandsen.ViewModels.Products.ProductInput
+@{
+    ViewData["Title"] = "تعديل منتج";
+}
+
+<div class="admin-panel">
+    <div class="admin-panel-header">
+        <h2>تعديل: @Model.Name</h2>
+    </div>
+    <partial name="_Form" model="Model" />
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

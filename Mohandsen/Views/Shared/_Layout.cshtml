@@ -1,112 +1,102 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>مهندسين</title>
+    <title>@(ViewData["Title"] != null ? ViewData["Title"] + " - المهندسين" : "المهندسين | أكبر سوق بناء في مصر")</title>
+    <meta name="description" content="المهندسين - منصة رقمية تساعدك على اكتشاف مواد البناء وإرسال طلب شراء أو عرض سعر ومتابعته." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/all.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Mohandsen.styles.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
 </head>
-
-
-
 <body>
-    <header id="header" class="fixed-top d-flex align-items-center">
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-0  navbar-right">
-            <div class="container-fluid">
-                <button class="navbar-toggler " type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+    <header id="header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-trowel-bricks"></i>
+                    <span>المهندسين</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="فتح القائمة">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">المهندسين</a>
-         
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">               
-                    <ul class="navbar-nav flex-grow-1  ">
+
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav mx-auto">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="99">كيف يعمل ؟</a>
+                            <a class="nav-link" asp-area="" asp-controller="Products" asp-action="Index">المنتجات</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="PurchaesRequests" asp-action="Index">أحدث الطلبات</a>
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="99">كيف يعمل ؟</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="ser">خدماتنا</a>
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="ser">خدماتنا</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Terms">اتفاقية الاستخدام</a>
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Terms">اتفاقية الاستخدام</a>
                         </li>
                     </ul>
-                    <form class="d-flex">                        
-                        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                        <button class="btn btn-outline-success" type="submit">Search</button>
-                    </form> 
-                </div>
 
-                <partial name="_LoginPartial" />
+                    <form class="d-flex nav-search me-lg-3" asp-controller="Products" asp-action="Index" method="get" role="search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input class="form-control" type="search" name="q" placeholder="دور على مادة بناء..." aria-label="بحث">
+                    </form>
+
+                    <partial name="_LoginPartial" />
+                </div>
             </div>
-           
-            
         </nav>
     </header>
 
-  
+    <main role="main">
+        @RenderBody()
+    </main>
 
-    <div class="mt-0">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
-
-    <footer class=" footer text-muted">
-        <section class="bg-dark  sec-footer pt-0">
+    <footer class="footer text-muted">
+        <section class="sec-footer pt-5">
             <div class="container">
-                <div class="py-5">
-                    <div>
-                        <h4 class="text-light">المنتجات الأكثر طلبا</h4>
-                        <div class="d-flex row">
-                            <a class="col-3 link-footer" asp-area="" asp-controller="Home" asp-action="Ready_Mixed_Concrete">خرسانة جاهزة</a>
-                            <a class="col-3 link-footer" asp-area="" asp-controller="Home" asp-action="Bluk_Cement">أسمنت معبأ</a>
-                            <a class="col-3 link-footer" asp-area="" asp-controller="Home" asp-action="Bluk_Cement">أسمنت سايب</a>
-                            <a class="col-3 link-footer" asp-area="" asp-controller="Home" asp-action="Steel">حديد تسليح</a>
-                            <a class="col-3 link-footer" asp-area="" asp-controller="Home" asp-action="Red_Block">طوب أحمر طفلى مفرغ</a>
-                            <a class="col-3 link-footer" asp-area="" asp-controller="Home" asp-action="Solid_Cement_Block">طوب أسمنتي مصمت</a>
-                            <a class="col-3 link-footer" asp-area="" asp-controller="Home" asp-action="Cement_Block">بلوك أسمنتي مفرغ</a>
-                            <a class="col-3 link-footer" asp-area="" asp-controller="Home" asp-action="EnterLock">بلاط موزايكو</a>
-                            <a class="col-3 link-footer" asp-area="" asp-controller="Home" asp-action="EnterLock">بلاط انترلوك</a>
-                            <a class="col-3 link-footer" asp-area="" asp-controller="Home" asp-action="Steel">ألياف حديدية للخرسانة</a>
-                            <a class="col-3 link-footer" asp-area="" asp-controller="Home" asp-action="Sand">رمل</a>
-                            <a class="col-3 link-footer" asp-area="" asp-controller="Home" asp-action="Eleccric">مواد كهربائية</a>
+                <div class="row py-4 gy-4">
+                    <div class="col-lg-4">
+                        <div class="footer-brand"><i class="fa-solid fa-trowel-bricks me-2"></i>المهندسين</div>
+                        <p class="footer-tagline">منصة رقمية تساعدك على اكتشاف مواد البناء وإرسال طلب شراء أو عرض سعر ومتابعته، من مكان واحد.</p>
+                        <div class="social-icons mt-3">
+                            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
                         </div>
                     </div>
-                    <div class="mt-5">
-                        <div class="d-flex row">
-                            <div class="contant col-6">
-                                <h4 class="text-light">تواصل معنا</h4>
-                                <p><i class="fa-solid fa-phone mx-3"></i>0123456789</p>
-                                <p><i class="fa-solid fa-envelope mx-3"></i>Info@elmohandsen.com</p>
-                                <p><i class="fa-solid fa-location-dot mx-3"></i>الجيزة - شارع الملك فيصل - اللبينى فيصل</p>
-                            </div>
-                            <div class="col-6">
-                                <h4 class="text-light">روابط سريعة</h4>
-                                <ul class="d-flex row">
-                                    <li class="nav-item">
-                                        <a class="footer-link" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="99">كيف يعمل ؟</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="footer-link" asp-area="Identity" asp-page="/Account/Register">إنضم لنا</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="footer-link" asp-area="" asp-controller="PurchaesRequests" asp-action="Index"> أحدث الطلبات</a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-
+                    <div class="col-lg-3 col-6">
+                        <h4>روابط سريعة</h4>
+                        <a class="footer-link" asp-area="" asp-controller="Products" asp-action="Index">كل المنتجات</a>
+                        <a class="footer-link" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="99">كيف يعمل ؟</a>
+                        <a class="footer-link" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="ser">خدماتنا</a>
+                        <a class="footer-link" asp-area="" asp-controller="PurchaesRequests" asp-action="Create">اطلب عرض سعر</a>
+                        <a class="footer-link" asp-area="Identity" asp-page="/Account/Register">إنضم لنا</a>
                     </div>
+                    <div class="col-lg-2 col-6">
+                        <h4>الشركة</h4>
+                        <a class="footer-link" asp-area="" asp-controller="Home" asp-action="Terms">اتفاقية الاستخدام</a>
+                        <a class="footer-link" asp-area="" asp-controller="Home" asp-action="Privacy">سياسة الخصوصية</a>
+                    </div>
+                    <div class="col-lg-3">
+                        <h4>تواصل معنا</h4>
+                        <p><i class="fa-solid fa-phone mx-2"></i>0123456789</p>
+                        <p><i class="fa-solid fa-envelope mx-2"></i>Info@elmohandsen.com</p>
+                        <p><i class="fa-solid fa-location-dot mx-2"></i>الجيزة - شارع الملك فيصل - اللبيني فيصل</p>
+                    </div>
+                </div>
+                <div class="footer-bottom text-center">
+                    &copy; @DateTime.UtcNow.Year المهندسين. جميع الحقوق محفوظة.
                 </div>
             </div>
         </section>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
