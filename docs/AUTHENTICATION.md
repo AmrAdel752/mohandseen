@@ -64,7 +64,6 @@ The login page uses `SignInManager<IdentityUser>`.
 Security behavior:
 
 - Email and password are validated through Identity.
-- Confirmed accounts are required.
 - Failed login attempts count toward Identity lockout.
 - Return URLs are accepted only when `Url.IsLocalUrl(returnUrl)` is true.
 - External return URLs are normalized to `/` to prevent open redirects.
@@ -77,12 +76,15 @@ Behavior:
 
 - Email is used as username and email.
 - Password hashing is handled by ASP.NET Core Identity.
-- The registration page generates an email confirmation token.
-- The token is sent through `IEmailSender`.
-- In Development, `DevelopmentEmailSender` logs the confirmation link instead of sending real email.
 - Registered users are not automatically assigned admin privileges.
+- The user is signed in immediately after a successful registration and redirected straight into
+  the app — there is no email confirmation step.
 
-Because `RequireConfirmedAccount = true`, newly registered users must confirm email before login unless they are seeded demo accounts.
+`RequireConfirmedAccount = false` (2026-08-20 update): the app has no production email provider
+configured (`DevelopmentEmailSender` only logs), so requiring email confirmation would have blocked
+real registration outside local development. If a real email provider is added later, this can be
+flipped back to `true` and the registration page's confirmation-email/redirect-to-RegisterConfirmation
+branch (removed in this update) would need to come back too.
 
 ## Logout Flow
 
@@ -118,7 +120,8 @@ Before production deployment:
 
 - Disable demo seeding unless intentionally deploying a locked-down demo environment.
 - Move demo passwords out of checked-in configuration.
-- Configure a real email sender for confirmation and password reset.
+- Configure a real email sender for password reset (registration no longer requires email
+  confirmation - see Registration Flow above).
 - Upgrade from unsupported .NET 7 to a supported LTS after the legacy baseline is stable.
 - Review cookie settings for HTTPS-only production deployment.
 - Add role-management or admin-user provisioning that does not rely on public registration.
